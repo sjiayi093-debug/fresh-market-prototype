@@ -843,6 +843,21 @@
     --app-line: #E3EAE1;
     font-size: 13px;
     line-height: 1.5;
+    height: 844px;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone > .status-bar,
+  .phone > .tabbar,
+  .phone > .home-indicator { flex-shrink: 0; }
+  .tabbar { padding-bottom: 12px; }
+  .screen.on {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .kingkong-head {
@@ -1365,6 +1380,8 @@
   function showScreen(id) {
     var all = document.querySelectorAll('#phone .screen');
     for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i].id === id);
+    var shown = document.getElementById(id);
+    if (shown) shown.scrollTop = 0;
   }
   function tapTab(el) {
     var tab = el.getAttribute('data-tab');
