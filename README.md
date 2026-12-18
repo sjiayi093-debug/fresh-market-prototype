@@ -1,10 +1,10 @@
-# 鲜集 Fresh Market
+# 鲜集 Fresh Market · 生鲜电商 App 交互原型
 
 一个生鲜电商 App 的高保真交互原型，共 7 个可点击页面。
 
 从「今晚吃什么」的菜谱推荐进入，把「食材一键购 → 加购 → 购物车 → 结算 → 订单 → 发票」串成一条能走通的链路。
 
-![鲜集生鲜电商 App 交互原型](preview.png)
+![鲜集 Fresh Market · 生鲜电商 App 交互原型](preview.png)
 
 **在线体验：** [打开鲜集原型 →](https://sjiayi093-debug.github.io/fresh-market-app/)
 
