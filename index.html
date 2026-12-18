@@ -755,7 +755,7 @@
     margin: 0 auto;
     padding: 48px 24px 56px;
     display: grid;
-    grid-template-columns: minmax(250px, 360px) minmax(0, 390px);
+    grid-template-columns: minmax(250px, 360px) 410px;
     column-gap: clamp(32px, 6vw, 78px);
     align-items: start;
     justify-content: center;
@@ -826,7 +826,7 @@
   }
 
   .phone-shell {
-    width: min(390px, 100%);
+    width: min(410px, 100%);
     padding: 9px;
     border-radius: 40px;
     border: 1px solid oklch(0.32 0.015 152 / 0.65);
@@ -964,7 +964,10 @@
     .intro .lede { font-size: 13px; }
     .steps { display: none; }
     .meta-row { display: none; }
-    .phone-shell { width: 100%; }
+  }
+  @media (max-width: 450px) {
+    /* Keep the phone's 390 × 844 proportions when the viewport is narrower. */
+    .phone { height: auto; aspect-ratio: 390 / 844; }
   }
 </style>
 </head>
