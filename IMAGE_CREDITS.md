@@ -33,7 +33,5 @@ All photos come from Wikimedia Commons. Credit and license details:
 | [images/cherries.jpg](images/cherries.jpg) | [Cherry_season_(48216568227).jpg](https://commons.wikimedia.org/wiki/File:Cherry_season_(48216568227).jpg) | spurekar | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | [images/steamed-fish.jpg](images/steamed-fish.jpg) | [Steamed fish - San Francisco, CA.jpg](https://commons.wikimedia.org/wiki/File:Steamed_fish_-_San_Francisco,_CA.jpg) | Daderot | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | [images/shrimp-egg.jpg](images/shrimp-egg.jpg) | [Baby shrimp with scrambled egg.jpg](https://commons.wikimedia.org/wiki/File:Baby_shrimp_with_scrambled_egg.jpg) | Ser Amantio di Nicolao | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| [images/bread.jpg](images/bread.jpg) | [Korb_mit_Brötchen.JPG](https://commons.wikimedia.org/wiki/File:Korb_mit_Br%C3%B6tchen.JPG) | 3268zauber | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| [images/orange-juice.jpg](images/orange-juice.jpg) | [Orange juice 1 edit1.jpg](https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg) | Agency of the United States Department of Agriculture Edited Version by: Arad | Public domain |
 
 A copy of each license is available at the license link above or at the original file page on Wikimedia Commons. If you reuse the project's assets, keep this attribution file with the images.
