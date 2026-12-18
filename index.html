@@ -851,6 +851,7 @@
   .phone > .tabbar,
   .phone > .home-indicator { flex-shrink: 0; }
   .tabbar { padding-bottom: 12px; }
+  .home-indicator { margin-top: -4px; }
   .screen.on {
     flex: 1;
     min-height: 0;
@@ -858,7 +859,25 @@
     overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
+  .screen.on::-webkit-scrollbar { display: none; }
+
+  /* Cart: only the item list scrolls; the checkout bar stays above the tab bar. */
+  #screenCart.on { display: flex; flex-direction: column; overflow: hidden; }
+  #screenCart > .screen-head { flex: 0 0 auto; }
+  #screenCart > #cartList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  #screenCart > #cartList::-webkit-scrollbar { display: none; }
+  #screenCart > .cart-bar { flex: 0 0 auto; }
 
   .kingkong-head {
     display: flex;
