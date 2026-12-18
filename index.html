@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>鲜集首页原型</title>
+<title>鲜集 · 生鲜电商 App 交互原型</title>
+<meta name="description" content="鲜集生鲜电商 App 交互原型：7 个页面，支持首页加购、购物车数量与勾选、订单与发票联动。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+  *, *::before, *::after { box-sizing: border-box; }
   /* ─────────────────────────────────────────────────────────
      Layout: 页面只承载一部可交互的手机原型（首页/分类/购物车/我的）
      Color:  外层随系统明暗主题；手机内为固定浅色 App UI
@@ -747,12 +749,224 @@
     background: #FDE9EC; color: var(--app-red);
     padding: 2px 6px; border-radius: 4px;
   }
+  /* ═══ Visual refinement: calmer type, real photos, clearer hierarchy ═══ */
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
+    display: grid;
+    grid-template-columns: minmax(250px, 360px) minmax(0, 390px);
+    column-gap: clamp(32px, 6vw, 78px);
+    align-items: start;
+    justify-content: center;
+  }
+  .intro { max-width: 360px; justify-self: end; padding-top: 18px; position: sticky; top: 28px; }
+  .eyebrow {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+  .intro h1 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: 58px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 750;
+    color: var(--ink);
+  }
+  .intro h1 span {
+    display: block;
+    margin-top: 13px;
+    font-size: 21px;
+    line-height: 1.35;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .intro .lede {
+    max-width: 340px;
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .steps {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .steps b {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .meta-row span {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .phone-shell {
+    width: min(390px, 100%);
+    padding: 9px;
+    border-radius: 40px;
+    border: 1px solid oklch(0.32 0.015 152 / 0.65);
+    background: linear-gradient(145deg, #26362B, #101913 55%, #0B120E);
+    box-shadow: 0 26px 60px -28px oklch(0.2 0.03 152 / 0.42), 0 4px 16px oklch(0.2 0.03 152 / 0.1);
+  }
+  .phone {
+    --app-bg: #F4F6F2;
+    --app-green: #2F8A54;
+    --app-green-deep: #1F6340;
+    --app-red: #C64834;
+    --app-ink: #19261D;
+    --app-muted: #66776B;
+    --app-line: #E3EAE1;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .kingkong-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 18px 8px;
+  }
+  .kingkong-head .t { font-size: 14px; font-weight: 700; }
+  .kingkong-head .link { font-size: 11px; color: var(--app-green-deep); cursor: pointer; }
+
+  /* Real product photos: one crop, one quiet tint, one surface. */
+  .ph { overflow: hidden; background: #EEF2EA; box-shadow: inset 0 0 0 1px oklch(0.22 0.02 150 / 0.05); }
+  .ph img, .kk .ic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .ph img { filter: saturate(0.88) contrast(0.98) brightness(1.01); }
+  .kk .ic { overflow: hidden; width: 44px; height: 44px; border-radius: 14px; }
+  .gcard .badge { z-index: 1; }
+
+  /* Slight type scale-up for comfortable reading. */
+  .status-bar { font-size: 12.5px; }
+  .loc .city { font-size: 14px; }
+  .loc .addr { font-size: 10px; }
+  .search-box { padding: 8px 12px; font-size: 12.5px; }
+  .fulfil .promise { font-size: 12px; }
+  .seg span { padding: 4px 10px; font-size: 11px; }
+  .banner .kicker { font-size: 10px; }
+  .banner .title { font-size: 17px; }
+  .banner .sub { font-size: 11px; }
+  .banner .coupon { font-size: 11.5px; }
+  .kk .lb { font-size: 11px; }
+  .flash-head .t { font-size: 14px; }
+  .flash-head .more { font-size: 11px; }
+  .count { font-size: 10.5px; }
+  .fcard { width: 92px; }
+  .fcard .ph { height: 84px; }
+  .fcard .p1 { font-size: 13px; }
+  .fcard .p1 s { font-size: 10px; }
+  .gift .txt { font-size: 11.5px; }
+  .gift .tagline { font-size: 9.5px; }
+  .gift .go { padding: 5px 12px; font-size: 10.5px; }
+  .block-title .t { font-size: 15px; }
+  .block-title .s { font-size: 10.5px; }
+  .recipe .ph { height: 60px; }
+  .recipe .nm { font-size: 12px; }
+  .recipe .mt { font-size: 10px; }
+  .recipe .buy { padding: 3px 9px; font-size: 10px; }
+  .gcard .ph { height: 132px; }
+  .gcard .nm { font-size: 12.5px; }
+  .gcard .spec { font-size: 10.5px; }
+  .gcard .price { font-size: 16px; }
+  .gcard .was { font-size: 10px; }
+  .gcard .badge { font-size: 9.5px; }
+  .add { width: 30px; height: 30px; font-size: 18px; }
+  .screen-head .st, .navbar .nt { font-size: 18px; }
+  .screen-head .sp { padding: 8px 12px; font-size: 12px; }
+  .rail-item { padding: 14px 8px; font-size: 12px; }
+  .sub-chip { padding: 5px 11px; font-size: 11px; }
+  .cate-prod .ph { width: 60px; height: 60px; }
+  .cate-prod .nm { font-size: 12.5px; }
+  .cate-prod .sp2 { font-size: 10px; }
+  .cate-prod .price { font-size: 14px; }
+  .cart-row .ph { width: 64px; height: 64px; }
+  .cart-row .nm { font-size: 12.5px; }
+  .cart-row .sp2 { font-size: 10px; }
+  .cart-row .price { font-size: 14px; }
+  .stepper button { width: 28px; height: 28px; font-size: 15px; }
+  .cart-bar .all, .cart-bar .total { font-size: 12px; }
+  .cart-bar .pay { padding: 10px 20px; font-size: 13px; }
+  .tab-item { font-size: 10.5px; }
+  .me-card .ct { font-size: 13px; }
+  .set-row { font-size: 13px; }
+  .inv-row .iid { font-size: 12px; }
+  .inv-row .itime { font-size: 10px; }
+
+  /* Keep the first screen calm: categories -> flash -> feed -> recipes -> gift. */
+  #screenHome.on { display: flex; flex-direction: column; }
+  #screenHome .app-head { order: 1; }
+  #screenHome .fulfil { order: 2; }
+  #screenHome .banner { order: 3; }
+  #screenHome .banner-dots { order: 4; }
+  #screenHome .kingkong-head { order: 5; }
+  #screenHome .kingkong { order: 6; }
+  #screenHome .flash { order: 7; }
+  #screenHome .feed { order: 8; }
+  #screenHome .recipes { order: 9; }
+  #screenHome .gift { order: 10; }
+
+  @media (max-width: 860px) {
+    .wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 28px 16px 40px; }
+    .intro { width: 100%; max-width: 390px; justify-self: auto; padding-top: 0; position: static; }
+    .intro h1 { font-size: 44px; }
+    .intro h1 span { font-size: 19px; }
+    .intro .lede { margin-bottom: 18px; }
+  }
+  @media (max-width: 560px) {
+    .intro h1 { font-size: 36px; }
+    .intro h1 span { font-size: 17px; }
+    .intro .lede { font-size: 13px; }
+    .steps { display: none; }
+    .meta-row { display: none; }
+    .phone-shell { width: 100%; }
+  }
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <div class="hint">交互原型 · <b>首页</b>可加购/领券/换配送，<b>分类</b>左右联动选品，<b>购物车</b>可改数量/勾选/结算，<b>我的</b>各入口可点</div>
+  <aside class="intro">
+    <p class="eyebrow">FRESH MARKET · PRODUCT PROTOTYPE</p>
+    <h1>鲜集<span>生鲜电商 App 交互原型</span></h1>
+    <p class="lede">从首页选品、加购，到改数量、结算、订单与发票——7 个页面串成一条能走通的体验链路。</p>
+    <ol class="steps">
+      <li><b>01</b><span>在首页点「+」加入购物车</span></li>
+      <li><b>02</b><span>底部切到购物车，改数量或勾选</span></li>
+      <li><b>03</b><span>点「去结算」，看合计与反馈</span></li>
+    </ol>
+    <div class="meta-row"><span>7 个页面</span><span>单 HTML 文件</span><span>无依赖</span></div>
+  </aside>
 
   <div class="phone-shell">
     <div class="phone" id="phone" role="application" aria-label="鲜集 APP 交互原型">
@@ -806,17 +1020,16 @@
           <i onclick="goBanner(2)"></i>
         </div>
 
+        <div class="kingkong-head">
+          <span class="t">常买分类</span>
+          <span class="link" onclick="tapTab(document.querySelector('#phone [data-tab=cate]'))">全部分类 ›</span>
+        </div>
         <div class="kingkong" id="kingkong">
-          <div class="kk" onclick="pickCat(this,'蔬菜')"><div class="ic" style="background:#E6F4E7">🥬</div><div class="lb">蔬菜</div></div>
-          <div class="kk" onclick="pickCat(this,'水果')"><div class="ic" style="background:#FDE9EC">🍓</div><div class="lb">水果</div></div>
-          <div class="kk" onclick="pickCat(this,'肉蛋')"><div class="ic" style="background:#FBECE2">🥩</div><div class="lb">肉蛋</div></div>
-          <div class="kk" onclick="pickCat(this,'水产')"><div class="ic" style="background:#E4F0FA">🦐</div><div class="lb">水产</div></div>
-          <div class="kk" onclick="pickCat(this,'乳品')"><div class="ic" style="background:#FCF3DC">🥛</div><div class="lb">乳品</div></div>
-          <div class="kk" onclick="pickCat(this,'粮油')"><div class="ic" style="background:#F2EDDF">🌾</div><div class="lb">粮油</div></div>
-          <div class="kk" onclick="pickCat(this,'烘焙')"><div class="ic" style="background:#F9E9D7">🍞</div><div class="lb">烘焙</div></div>
-          <div class="kk" onclick="pickCat(this,'熟食')"><div class="ic" style="background:#F6E3D4">🍗</div><div class="lb">熟食</div></div>
-          <div class="kk" onclick="pickCat(this,'快手菜')"><div class="ic" style="background:#E9F1DC">🍱</div><div class="lb">快手菜</div></div>
-          <div class="kk" onclick="pickCat(this,'酒饮')"><div class="ic" style="background:#EFE6F4">🍷</div><div class="lb">酒饮</div></div>
+          <div class="kk" onclick="pickCat(this,'蔬菜')"><div class="ic"><img src="images/caixin.jpg" alt="" loading="lazy"></div><div class="lb">蔬菜</div></div>
+          <div class="kk" onclick="pickCat(this,'水果')"><div class="ic"><img src="images/grapes.jpg" alt="" loading="lazy"></div><div class="lb">水果</div></div>
+          <div class="kk" onclick="pickCat(this,'肉蛋')"><div class="ic"><img src="images/eggs.jpg" alt="" loading="lazy"></div><div class="lb">肉蛋</div></div>
+          <div class="kk" onclick="pickCat(this,'水产')"><div class="ic"><img src="images/salmon.jpg" alt="" loading="lazy"></div><div class="lb">水产</div></div>
+          <div class="kk" onclick="pickCat(this,'乳品')"><div class="ic"><img src="images/milk.jpg" alt="" loading="lazy"></div><div class="lb">乳品</div></div>
         </div>
 
         <div class="flash">
@@ -827,19 +1040,19 @@
           </div>
           <div class="flash-row">
             <div class="fcard" onclick="addCart('智利车厘子','秒杀价 ¥19.9',19.9,'🍒')">
-              <div class="ph" style="background:#FDE9EC">🍒</div>
+              <div class="ph"><img src="images/cherries.jpg" alt="" loading="lazy"></div>
               <div class="p1">¥19.9<s>¥35</s></div>
             </div>
             <div class="fcard" onclick="addCart('冰鲜三文鱼','秒杀价 ¥29.9',29.9,'🐟')">
-              <div class="ph" style="background:#E4F0FA">🐟</div>
+              <div class="ph"><img src="images/salmon.jpg" alt="" loading="lazy"></div>
               <div class="p1">¥29.9<s>¥49</s></div>
             </div>
             <div class="fcard" onclick="addCart('土鸡蛋 30枚','秒杀价 ¥12.8',12.8,'🥚')">
-              <div class="ph" style="background:#FCF3DC">🥚</div>
+              <div class="ph"><img src="images/eggs.jpg" alt="" loading="lazy"></div>
               <div class="p1">¥12.8<s>¥19.9</s></div>
             </div>
             <div class="fcard" onclick="addCart('墨西哥牛油果','秒杀价 ¥8.8',8.8,'🥑')">
-              <div class="ph" style="background:#E6F4E7">🥑</div>
+              <div class="ph"><img src="images/avocado.jpg" alt="" loading="lazy"></div>
               <div class="p1">¥8.8<s>¥15.9</s></div>
             </div>
           </div>
@@ -854,7 +1067,7 @@
           <div class="block-title"><span class="t">今晚吃什么</span><span class="s">跟着买，一次配齐食材</span></div>
           <div class="recipe-row">
             <div class="recipe">
-              <div class="ph" style="background:#F6E3D4">🥘</div>
+              <div class="ph"><img src="images/beef-stirfry.jpg" alt="" loading="lazy"></div>
               <div class="bd">
                 <div class="nm">小炒黄牛肉</div>
                 <div class="mt">3 种食材 · 约 20 分钟</div>
@@ -862,7 +1075,7 @@
               </div>
             </div>
             <div class="recipe">
-              <div class="ph" style="background:#E4F0FA">🐟</div>
+              <div class="ph"><img src="images/steamed-fish.jpg" alt="" loading="lazy"></div>
               <div class="bd">
                 <div class="nm">清蒸鲈鱼</div>
                 <div class="mt">4 种食材 · 约 15 分钟</div>
@@ -870,7 +1083,7 @@
               </div>
             </div>
             <div class="recipe">
-              <div class="ph" style="background:#E9F1DC">🥗</div>
+              <div class="ph"><img src="images/shrimp-egg.jpg" alt="" loading="lazy"></div>
               <div class="bd">
                 <div class="nm">虾仁滑蛋</div>
                 <div class="mt">3 种食材 · 约 12 分钟</div>
@@ -884,7 +1097,7 @@
           <div class="block-title"><span class="t">为你推荐</span><span class="s">按你的口味和时令挑选</span></div>
           <div class="feed-grid">
             <div class="gcard">
-              <div class="ph" style="background:#E6F4E7"><span class="badge">产地直采</span>🥬</div>
+              <div class="ph"><img src="images/caixin.jpg" alt="" loading="lazy"><span class="badge">产地直采</span></div>
               <div class="bd">
                 <div class="nm">有机菜心 云南高山种植</div>
                 <div class="spec">300g / 把 · 今日采摘</div>
@@ -895,7 +1108,7 @@
               </div>
             </div>
             <div class="gcard">
-              <div class="ph" style="background:#FDE9EC"><span class="badge">时令爆品</span>🍇</div>
+              <div class="ph"><img src="images/grapes.jpg" alt="" loading="lazy"><span class="badge">时令爆品</span></div>
               <div class="bd">
                 <div class="nm">阳光玫瑰葡萄 无核脆甜</div>
                 <div class="spec">500g / 盒 · 冷链直达</div>
@@ -906,7 +1119,7 @@
               </div>
             </div>
             <div class="gcard">
-              <div class="ph" style="background:#FBECE2"><span class="badge">黑猪鲜切</span>🥩</div>
+              <div class="ph"><img src="images/pork-belly.jpg" alt="" loading="lazy"><span class="badge">黑猪鲜切</span></div>
               <div class="bd">
                 <div class="nm">黑猪五花肉 现切冷鲜</div>
                 <div class="spec">400g / 份 · 当日现切</div>
@@ -917,7 +1130,7 @@
               </div>
             </div>
             <div class="gcard">
-              <div class="ph" style="background:#E4F0FA"><span class="badge">冰鲜</span>🍣</div>
+              <div class="ph"><img src="images/salmon.jpg" alt="" loading="lazy"><span class="badge">冰鲜</span></div>
               <div class="bd">
                 <div class="nm">冰鲜三文鱼中段 可生食</div>
                 <div class="spec">200g / 盒 · 0-4°C 冷链</div>
@@ -1099,6 +1312,38 @@
 
 <script>
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FOOD_IMG = {
+    '有机菜心': 'images/caixin.jpg',
+    '阳光玫瑰葡萄': 'images/grapes.jpg',
+    '土鸡蛋 30枚': 'images/eggs.jpg',
+    '水果胡萝卜': 'images/carrot.jpg',
+    '白玉菇': 'images/mushroom.jpg',
+    '红颜草莓': 'images/strawberry.jpg',
+    '墨西哥牛油果': 'images/avocado.jpg',
+    '黑猪五花肉': 'images/pork-belly.jpg',
+    '谷饲牛腩': 'images/beef.jpg',
+    '冰鲜三文鱼中段': 'images/salmon.jpg',
+    '活鲜基围虾': 'images/shrimp.jpg',
+    '阳澄湖大闸蟹': 'images/crab.jpg',
+    '鲜牛奶 950ml': 'images/milk.jpg',
+    '原味酸奶 4杯': 'images/yogurt.jpg',
+    '儿童奶酪棒': 'images/cheese.jpg',
+    '五常大米': 'images/rice.jpg',
+    '非转基因菜籽油': 'images/cooking-oil.jpg',
+    '有机糙米': 'images/brown-rice.jpg',
+    '秘制卤鸡腿': 'images/drumstick.jpg',
+    '脆皮烧肉': 'images/crispy-pork.jpg',
+    '手抓饼': 'images/pancake.jpg',
+    '「小炒黄牛肉」食材包': 'images/beef-stirfry.jpg',
+    '酸菜鱼预制菜': 'images/pickled-fish.jpg',
+    '火锅丸滑拼盘': 'images/hotpot.jpg',
+    '智利车厘子': 'images/cherries.jpg',
+    '冰鲜三文鱼': 'images/salmon.jpg',
+    '「清蒸鲈鱼」食材包': 'images/steamed-fish.jpg',
+    '「虾仁滑蛋」食材包': 'images/shrimp-egg.jpg'
+  };
+  function foodImg(name) { return FOOD_IMG[name] || 'images/caixin.jpg'; }
+
 
   /* ═══ 轻提示 ═══ */
   var toastTimer = null;
@@ -1245,7 +1490,7 @@
       var it = cart[i];
       html += '<div class="cart-row">' +
         '<span class="cbx ' + (it.checked ? 'on' : '') + '" onclick="cartToggle(' + i + ')">' + (it.checked ? '✓' : '') + '</span>' +
-        '<div class="ph" style="background:' + it.bg + '">' + it.emoji + '</div>' +
+        '<div class="ph"><img src="' + foodImg(it.name) + '" alt="" loading="lazy"></div>' +
         '<div class="info"><div class="nm">' + it.name + '</div>' +
         '<div class="sp2">' + it.spec + '</div>' +
         '<div class="price">¥' + it.price.toFixed(2) + '</div></div>' +
@@ -1366,7 +1611,7 @@
     for (var k = 0; k < cat.products.length; k++) {
       var p = cat.products[k];
       mHtml += '<div class="cate-prod">' +
-        '<div class="ph" style="background:' + p.bg + '">' + p.emoji + '</div>' +
+        '<div class="ph"><img src="' + foodImg(p.name) + '" alt="" loading="lazy"></div>' +
         '<div class="info"><div class="nm">' + p.name + '</div>' +
         '<div class="sp2">' + p.spec + '</div>' +
         '<div class="price">¥' + p.price.toFixed(2) + '</div></div>' +
@@ -1664,7 +1909,7 @@
         var it = o.items[j];
         count += it.qty;
         items += '<div class="oc-item">' +
-          '<div class="ph" style="background:' + it.bg + '">' + it.emoji + '</div>' +
+          '<div class="ph"><img src="' + foodImg(it.name) + '" alt="" loading="lazy"></div>' +
           '<div class="nm">' + it.name + '</div>' +
           '<div class="iq">×' + it.qty + '</div>' +
           '<div class="ip">¥' + (it.price * it.qty).toFixed(2) + '</div>' +
