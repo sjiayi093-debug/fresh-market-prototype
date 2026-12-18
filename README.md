@@ -6,7 +6,7 @@
 
 ![鲜集 Fresh Market · 生鲜电商 App 交互原型](preview.png)
 
-**在线体验：** [打开鲜集原型 →](https://sjiayi093-debug.github.io/fresh-market-app/)
+**在线体验：** [打开鲜集原型 →](https://sjiayi093-debug.github.io/fresh-market-prototype/)
 
 **项目类型：** App 交互原型，演示数据；没有后端、真实支付和真实库存。适合展示移动端信息架构、电商交易链路、交互细节与状态联动。
 
