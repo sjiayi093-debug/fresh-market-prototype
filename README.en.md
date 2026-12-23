@@ -11,7 +11,7 @@ It starts from a "What's for dinner tonight?" recipe recommendation and connects
 | | |
 | --- | --- |
 | **Situation** | People cooking after work decide on a dish, then hunt for each ingredient; many steps and easy to forget (design assumption). |
-| **Task** | Build a clickable prototype from one-tap recipe shopping to checkout, orders and invoices. |
+| **Task** | Build a clickable prototype from one-tap recipe shopping to checkout, orders and invoices. The author decided requirements and trade-offs. |
 | **Action** | Built 7 linked pages; after 5-user testing, checkout creates an order, orders can be invoiced and recipes moved up. |
 | **Result** | In testing, 3 reached checkout alone and 2 with a hint; 2 could not find invoicing. Fixed, not yet retested. |
 
