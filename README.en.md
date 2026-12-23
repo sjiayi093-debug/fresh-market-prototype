@@ -53,7 +53,7 @@ It starts from a "What's for dinner tonight?" recipe recommendation and connects
 ## Visuals and layout
 
 - **Real product photos** instead of emoji, square-cropped with a light filter. Images are from Wikimedia Commons; authors and licenses are in [IMAGE_CREDITS.md](IMAGE_CREDITS.md).
-- **Lighter first screen:** only 5 frequent categories and the flash sale; the dinner recipe and new-user gift sit below recommendations.
+- **First-screen order:** 5 frequent categories stay; after testing, the dinner recipes moved above the flash sale, and the new-user gift stays below.
 - **Reading and tapping:** 13px base font, 1.5 line height; larger prices and tags, 30px add button; less red and fewer outlines.
 - **Desktop intro:** wide screens show a project note and a 3-step path on the left; narrow screens stack.
 - **One phone:** all 7 pages share a 390 × 720 px screen in a 410 × 740 px frame; content scrolls inside, with fixed status bar, bottom navigation and checkout bar.
@@ -82,12 +82,25 @@ Then visit `http://localhost:8080`.
 
 ## Results
 
-No user testing yet, so there is no user data or quotes.
+5 real users: a student who shops online often, an office worker who cooks, a person not used to digital products, an operations worker and a person with design and technical background. A small sample: it shows where problems are, not a statistical conclusion. This tested the version before the changes below; no retest yet.
+
+| Measure | Result |
+| --- | --- |
+| Finding the recipe entry | at once 2, after a while 3 |
+| Add to cart through checkout | alone 3, with a hint 2 |
+| Finding where to get an invoice | alone 1, with a hint 2, not found 2 |
+| Home page | clear 1, a bit crowded 4 |
+| Would shop like this | yes 2, maybe 2, no 1 |
+
+> "Why can't I get an invoice for the order I just placed?" (translated)
+
+**Changed as a result:** checkout now creates an order that can be invoiced; the order list has an invoice button; the dinner recipes moved above the flash sale.
 
 ## Failure cases
 
 1. **The phone frame jumped between pages** because content heights differed. It was fixed at 390×844, which was too tall on desktop, and finally set to 390×720 with scaling to the visible height.
-2. **The first screen was crowded** with no clear priority. Now only 5 frequent categories and the flash sale stay; recipe and new-user gift moved down.
+2. **The recipe entry sat too low.** It had been moved down to lighten the first screen; 3 of 5 testers needed a while to find it, so it moved back up.
+3. **No invoice after checkout.** Checkout only showed a message and created no order, and invoicing was hidden under "Me"; 2 of 5 did not find it. Now an order is created and can be invoiced from the order list.
 
 ## Who did what
 

@@ -1078,6 +1078,36 @@
           <div class="kk" onclick="pickCat(this,'乳品')"><div class="ic"><img src="images/milk.jpg" alt="" loading="lazy"></div><div class="lb">乳品</div></div>
         </div>
 
+        <div class="recipes">
+          <div class="block-title"><span class="t">今晚吃什么</span><span class="s">跟着买，一次配齐食材</span></div>
+          <div class="recipe-row">
+            <div class="recipe">
+              <div class="ph"><img src="images/beef-stirfry.jpg" alt="" loading="lazy"></div>
+              <div class="bd">
+                <div class="nm">小炒黄牛肉</div>
+                <div class="mt">3 种食材 · 约 20 分钟</div>
+                <div class="buy" onclick="addCart('「小炒黄牛肉」食材包','3 种食材 · 一键配齐',42,'🥘')">食材一键购 ¥42</div>
+              </div>
+            </div>
+            <div class="recipe">
+              <div class="ph"><img src="images/steamed-fish.jpg" alt="" loading="lazy"></div>
+              <div class="bd">
+                <div class="nm">清蒸鲈鱼</div>
+                <div class="mt">4 种食材 · 约 15 分钟</div>
+                <div class="buy" onclick="addCart('「清蒸鲈鱼」食材包','4 种食材 · 一键配齐',38,'🐟')">食材一键购 ¥38</div>
+              </div>
+            </div>
+            <div class="recipe">
+              <div class="ph"><img src="images/shrimp-egg.jpg" alt="" loading="lazy"></div>
+              <div class="bd">
+                <div class="nm">虾仁滑蛋</div>
+                <div class="mt">3 种食材 · 约 12 分钟</div>
+                <div class="buy" onclick="addCart('「虾仁滑蛋」食材包','3 种食材 · 一键配齐',29,'🥗')">食材一键购 ¥29</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="flash">
           <div class="flash-head">
             <span class="t">限时秒杀</span>
@@ -1109,36 +1139,6 @@
           <span class="txt">注册即领 ¥30 红包 + 免邮券</span>
           <span class="go" id="giftBtn" onclick="claimGift()">领取</span>
         </div>
-        <div class="recipes">
-          <div class="block-title"><span class="t">今晚吃什么</span><span class="s">跟着买，一次配齐食材</span></div>
-          <div class="recipe-row">
-            <div class="recipe">
-              <div class="ph"><img src="images/beef-stirfry.jpg" alt="" loading="lazy"></div>
-              <div class="bd">
-                <div class="nm">小炒黄牛肉</div>
-                <div class="mt">3 种食材 · 约 20 分钟</div>
-                <div class="buy" onclick="addCart('「小炒黄牛肉」食材包','3 种食材 · 一键配齐',42,'🥘')">食材一键购 ¥42</div>
-              </div>
-            </div>
-            <div class="recipe">
-              <div class="ph"><img src="images/steamed-fish.jpg" alt="" loading="lazy"></div>
-              <div class="bd">
-                <div class="nm">清蒸鲈鱼</div>
-                <div class="mt">4 种食材 · 约 15 分钟</div>
-                <div class="buy" onclick="addCart('「清蒸鲈鱼」食材包','4 种食材 · 一键配齐',38,'🐟')">食材一键购 ¥38</div>
-              </div>
-            </div>
-            <div class="recipe">
-              <div class="ph"><img src="images/shrimp-egg.jpg" alt="" loading="lazy"></div>
-              <div class="bd">
-                <div class="nm">虾仁滑蛋</div>
-                <div class="mt">3 种食材 · 约 12 分钟</div>
-                <div class="buy" onclick="addCart('「虾仁滑蛋」食材包','3 种食材 · 一键配齐',29,'🥗')">食材一键购 ¥29</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="feed">
           <div class="block-title"><span class="t">为你推荐</span><span class="s">按你的口味和时令挑选</span></div>
           <div class="feed-grid">
@@ -1521,7 +1521,33 @@
       if (cart[i].checked) { total += cart[i].price * cart[i].qty; count += cart[i].qty; }
     }
     if (count === 0) { toast('请先勾选要结算的商品'); return; }
-    toast('已提交订单（原型）· ' + count + ' 件 · 合计 ¥' + total.toFixed(2));
+    var id = 'XJ' + Date.now().toString().slice(-11);
+    orders.unshift({
+      id: id, status: '待配送', key: 'deliver', time: '刚刚', total: total,
+      items: cart.filter(function (c) { return c.checked; }).map(function (c) {
+        return { emoji: c.emoji, bg: c.bg, name: c.name, qty: c.qty, price: c.price };
+      }),
+      actions: [{ t: '查看物流', c: '' }, { t: '再来一单', c: 'green', a: 'rebuy' }]
+    });
+    cart = cart.filter(function (c) { return !c.checked; });
+    renderCart();
+    bumpBadge();
+    openSub('orders');
+    setOrderFilter('all');
+    toast('已提交订单（原型，未真实支付）· 合计 ¥' + total.toFixed(2));
+  }
+
+  /* 订单页直接开发票：待付款和退款中的订单不给开 */
+  function invoiceFromOrder(id) {
+    var has = function (list) { return list.some(function (v) { return v.id === id; }); };
+    var done = has(invoiceDone);
+    if (!done && !has(invoiceOpen)) {
+      var o = orders.filter(function (x) { return x.id === id; })[0];
+      if (!o) return;
+      invoiceOpen.unshift({ id: o.id, time: o.time, amount: o.total });
+    }
+    openSub('invoice');
+    switchInvoice(done ? 'done' : 'open');
   }
 
   function renderCart() {
@@ -1967,6 +1993,9 @@
       for (var k = 0; k < o.actions.length; k++) {
         var a = o.actions[k];
         acts += '<button class="oa-btn ' + (a.c || '') + '" onclick="orderAction(\'' + o.id + '\',\'' + (a.a || 'logi') + '\')">' + a.t + '</button>';
+      }
+      if (o.key !== 'pay' && o.key !== 'refund') {
+        acts = '<button class="oa-btn" onclick="invoiceFromOrder(\'' + o.id + '\')">开发票</button>' + acts;
       }
       html += '<div class="order-card">' +
         '<div class="oc-head"><span class="oc-id">鲜集自营 · ' + o.id + ' · ' + o.time + '</span>' +
