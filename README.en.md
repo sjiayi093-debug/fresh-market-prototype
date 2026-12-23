@@ -6,6 +6,12 @@ A high-fidelity interactive prototype of a fresh grocery app, with 7 clickable p
 
 It starts from a "What's for dinner tonight?" recipe recommendation and connects "buy all ingredients → add to cart → cart → checkout → order → invoice" into one walkable flow.
 
+## Users and pain point
+
+**For (design assumption, no interviews):** people cooking after work who want to spend less time picking ingredients.
+
+**Pain:** deciding what to eat, then searching and adding each ingredient takes many steps and things get forgotten.
+
 ![Fresh Market grocery app prototype](preview.png)
 
 **Try it online:** [Open the prototype →](https://sjiayi093-debug.github.io/fresh-market-prototype/)
@@ -73,6 +79,21 @@ python3 -m http.server 8080
 Then visit `http://localhost:8080`.
 
 > Use a modern browser such as Chrome, Safari or Edge. When the system "reduce motion" setting is on, the carousel and scroll animations are turned off.
+
+## Results
+
+No user testing yet, so there is no user data or quotes.
+
+## Failure cases
+
+1. **The phone frame jumped between pages** because content heights differed. It was fixed at 390×844, which was too tall on desktop, and finally set to 390×720 with scaling to the visible height.
+2. **The first screen was crowded** with no clear priority. Now only 5 frequent categories and the flash sale stay; recipe and new-user gift moved down.
+
+## Who did what
+
+The author decided requirements and trade-offs; AI (Claude Code and others) took part in code and docs.
+
+**Short PRD and notes (Chinese):** [docs/PRD.md](docs/PRD.md)
 
 ## Limits and what is not done
 
