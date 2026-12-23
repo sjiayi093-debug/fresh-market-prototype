@@ -1,3 +1,5 @@
+**中文** | [English](README.en.md)
+
 # 鲜集 Fresh Market · 生鲜电商 App 交互原型
 
 一个生鲜电商 App 的高保真交互原型，共 7 个可点击页面。
